@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>For Daniela 💗</title>
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Playfair+Display:wght@400;700&family=Shadows+Into+Light&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg1: #fff6fa;
+        --bg2: #ffeef7;
+        --accent: #ff4d8b;
+        --accent-2: #ff9ecf;
+        --muted: #6f4b58;
+        --paper: #fff9f6;
+        --shadow: rgba(12, 10, 14, 0.08);
+      }
+
+      /* Base */
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: linear-gradient(140deg, var(--bg1), var(--bg2));
+        font-family: "Patrick Hand", "Shadows Into Light", system-ui,
+          -apple-system, "Segoe UI", Roboto, Arial;
+        color: #2b1720;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      * {
+        box-sizing: border-box;
+      }
+
+      /* Score */
+      .score {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        z-index: 1200;
+        background: rgba(255, 255, 255, 0.12);
+        padding: 8px 12px;
+        border-radius: 14px;
+        font-weight: 700;
+        color: #2b1720;
+        box-shadow: 0 8px 20px var(--shadow);
+        font-family: "Patrick Hand";
+      }
+
+      /* Panels */
+      .panel {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 28px;
+        text-align: center;
+      }
+      h1 {
+        font-family: "Shadows Into Light", "Patrick Hand";
+        font-size: 40px;
+        margin: 6px 0 8px;
+        color: var(--accent);
+        text-shadow: 0 2px 0 rgba(255, 255, 255, 0.6);
+      }
+      .lead {
+        font-size: 18px;
+        color: var(--muted);
+        margin: 6px 0 14px;
+      }
+
+      /* Buttons */
+      .btn {
+        background: linear-gradient(180deg, var(--accent), var(--accent-2));
+        color: white;
+        border: none;
+        padding: 12px 18px;
+        border-radius: 14px;
+        box-shadow: 0 10px 30px rgba(255, 77, 139, 0.14);
+        cursor: pointer;
+        font-weight: 700;
+        font-family: "Patrick Hand";
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn.no {
+        background: #fff5f8;
+        color: var(--accent);
+        border: 2px solid rgba(255, 77, 139, 0.08);
+      }
+
+      /* Quiz */
+      .quizWrap {
+        width: 100%;
+        max-width: 760px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 12px;
+      }
+      .questionBox {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.035),
+          rgba(255, 255, 255, 0.02)
+        );
+        padding: 12px;
+        border-radius: 12px;
+        text-align: left;
+        box-shadow: 0 12px 30px var(--shadow);
+      }
+      .questionText {
+        font-weight: 700;
+        font-size: 20px;
+        margin-bottom: 8px;
+      }
+      .options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .option {
+        background: white;
+        padding: 10px 12px;
+        border-radius: 12px;
+        min-width: 150px;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        text-align: center;
+        font-weight: 700;
+      }
+
+      /* Emoji overlay */
+      .emojiOverlay {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 3000;
+        background: rgba(255, 255, 255, 0.15);
+        opacity: 0;
+        transform: scale(0.98);
+        transition: opacity 0.18s, transform 0.18s;
+        pointer-events: none;
+        font-size: 140px;
+      }
+      .emojiOverlay.show {
+        opacity: 1;
+        transform: scale(1);
+        pointer-events: auto;
+      }
+
+      /* Puzzle */
+      .puzzleGrid {
+        display: grid;
+        grid-template-columns: repeat(3, 120px);
+        gap: 8px;
+        margin-top: 12px;
+        justify-content: center;
+      }
+      .pTile {
+        width: 120px;
+        height: 120px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: grab;
+        box-shadow: 0 8px 26px var(--shadow);
+        background-size: 300% 300%;
+        background-repeat: no-repeat;
+      }
+      .pTile:active {
+        cursor: grabbing;
+        transform: scale(0.98);
+      }
+
+      /* Skip button */
+      .skipWrap {
+        margin-top: 12px;
+      }
+      .skipBtn {
+        background: transparent;
+        border: 2px dashed rgba(255, 77, 139, 0.14);
+        color: var(--accent);
+        padding: 8px 12px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      /* Heart vibrate */
+      @keyframes heartVibrate {
+        0% {
+          transform: translateY(0);
+        }
+        10% {
+          transform: translateY(-3px) rotate(-1deg) scale(1.01);
+        }
+        20% {
+          transform: translateY(2px);
+        }
+        30% {
+          transform: translateY(-2px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      /* Blackout */
+      .blackout {
+        position: fixed;
+        inset: 0;
+        background: #000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.28s ease;
+        z-index: 2500;
+      }
+
+      /* Final question */
+      .finalTitle {
+        font-family: "Shadows Into Light";
+        font-size: 48px;
+        color: var(--accent);
+        letter-spacing: 1px;
+        margin: 0;
+      }
+      .smallNote {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+      .finalActions {
+        margin-top: 20px;
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      /* Celebration screen */
+      .celebrate {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 18px;
+        background: linear-gradient(140deg, #fffafc, #fff0f6);
+      }
+      .celebrate h2 {
+        font-family: "Shadows Into Light";
+        color: var(--accent);
+        font-size: 36px;
+        margin: 0;
+        text-transform: none;
+      }
+      .gifFrame {
+        width: 360px;
+        max-width: 86vw;
+        height: 360px;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        border: 6px solid rgba(255, 200, 220, 0.08);
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* confetti */
+      .confetti {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2000;
+        overflow: hidden;
+      }
+
+      /* responsive */
+      @media (max-width: 520px) {
+        .puzzleGrid {
+          grid-template-columns: repeat(3, 84px);
+          gap: 6px;
+        }
+        .pTile {
+          width: 84px;
+          height: 84px;
+          background-size: 300% 300%;
+        }
+        .finalTitle {
+          font-size: 34px;
+        }
+        .celebrate h2 {
+          font-size: 26px;
+        }
+        .gifFrame {
+          height: 260px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Score -->
+    <div id="scoreBox" class="score" style="display: none">0 / 3</div>
+
+    <!-- Emoji overlay -->
+    <div id="emojiOverlay" class="emojiOverlay" aria-hidden="true"></div>
+
+    <!-- Blackout -->
+    <div id="blackout" class="blackout" aria-hidden="true"></div>
+
+    <!-- Confetti -->
+    <div id="confetti" class="confetti"></div>
+
+    <!-- WELCOME -->
+    <section id="welcome" class="panel">
+      <div>
+        <h1>Hey Daniela 💌</h1>
+        <p class="lead">I made something small for you.</p>
+        <div style="margin-top: 20px">
+          <button id="startBtn" class="btn">Enter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="panel" style="display: none">
+      <div style="width: 100%; max-width: 880px">
+        <h1>Mini Quiz 🎧</h1>
+        <div id="quizWrap" class="quizWrap"></div>
+        <p
+          style="
+            font-family: Patrick Hand;
+            color: var(--muted);
+            margin-top: 8px;
+          "
+        >
+          Answer all 3 correctly to move on. If any are wrong you must reload to
+          try again.
+        </p>
+      </div>
+    </section>
+
+    <!-- PUZZLE -->
+    <section id="puzzle" class="panel" style="display: none">
+      <div>
+        <h1>Put the pieces together</h1>
+        <p class="lead">Drag or click-swap until the heart is whole.</p>
+        <div id="puzzleGrid" class="puzzleGrid" aria-label="heart puzzle"></div>
+        <div class="skipWrap">
+          <button id="skipBtn" class="skipBtn">Skip puzzle</button>
+        </div>
+        <p id="puzzleHint" class="smallNote">See how things come together?</p>
+      </div>
+    </section>
+
+    <!-- ANTICIPATION -->
+    <section id="anticipation" class="panel" style="display: none">
+      <div>
+        <div id="vibeHeart" style="width: 260px; margin: auto"></div>
+        <p class="smallNote" style="margin-top: 14px">Almost there...</p>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section id="final" class="panel" style="display: none">
+      <div>
+        <div class="finalTitle" id="finalTitle">WILL YOU BE MY VALENTINE?</div>
+        <p id="dareText" class="smallNote">I dare you to try say no 😏</p>
+        <div id="finalActions" class="finalActions">
+          <button id="yesBtn" class="btn">YES 💗</button>
+          <button id="noBtn" class="btn no">NO 🙃</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CELEBRATE (shown immediately when YES clicked) -->
+    <section id="celebrate" class="celebrate" style="display: none">
+      <div class="gifFrame" id="gifFrame">
+        <!-- Tenor embed for the GIF you asked for -->
+        <iframe
+          src="https://tenor.com/embed/15059732896688292128"
+          title="happy valentines gif"
+          width="100%"
+          height="100%"
+          frameborder="0"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <h2>You are my Valentine now.</h2>
+    </section>
+
+    <script>
+      /* ========= State & refs ========= */
+      const state = {
+        quizIndex: 0,
+        quizScore: 0,
+        anyWrong: false,
+        quizQuestions: [
+          {
+            q: "R&B — Who's my favorite artist?",
+            opts: ["Daniel Caesar", "Giveon", "Brent", "Frank Ocean"],
+            correct: "Frank Ocean",
+          },
+          {
+            q: "SDA Music — Who hits the vibe?",
+            opts: [
+              "Stand Music",
+              "For Him Ministries",
+              "Jehovah Shalom Acappella",
+              "Sweet Symphony",
+            ],
+            correct: "Sweet Symphony",
+          },
+          {
+            q: "Favorite woman artist?",
+            opts: ["H.E.R.", "Summer Walker", "Tems", "Idk"],
+            correct: "Idk",
+          },
+        ],
+        puzzleSize: 3,
+        pieces: [],
+        selectedTile: null,
+        noClicks: 0,
+        noTexts: [
+          "Are you sure?",
+          "Plz...",
+          "Pretty please?",
+          "I'll do anything...",
+        ],
+      };
+
+      const startBtn = document.getElementById("startBtn");
+      const welcome = document.getElementById("welcome");
+      const quiz = document.getElementById("quiz");
+      const puzzle = document.getElementById("puzzle");
+      const anticipation = document.getElementById("anticipation");
+      const final = document.getElementById("final");
+      const celebrate = document.getElementById("celebrate");
+
+      const quizWrap = document.getElementById("quizWrap");
+      const puzzleGrid = document.getElementById("puzzleGrid");
+      const skipBtn = document.getElementById("skipBtn");
+      const vibeHeart = document.getElementById("vibeHeart");
+      const blackout = document.getElementById("blackout");
+
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const dareText = document.getElementById("dareText");
+
+      const scoreBox = document.getElementById("scoreBox");
+      const emojiOverlay = document.getElementById("emojiOverlay");
+      const confetti = document.getElementById("confetti");
+
+      /* ========= Helpers ========= */
+      function showStage(id) {
+        const sections = [
+          welcome,
+          quiz,
+          puzzle,
+          anticipation,
+          final,
+          celebrate,
+        ];
+        sections.forEach((s) => (s.style.display = s.id === id ? "" : "none"));
+      }
+      function showEmoji(type) {
+        emojiOverlay.textContent = type === "smile" ? "😁" : "😢";
+        emojiOverlay.classList.add("show");
+        setTimeout(() => emojiOverlay.classList.remove("show"), 900);
+      }
+
+      /* ========= Start -> Quiz ========= */
+      startBtn.addEventListener("click", () => {
+        initQuiz();
+        showStage("quiz");
+      });
+
+      /* ========= Quiz (shuffle options on render) ========= */
+      function initQuiz() {
+        state.quizIndex = 0;
+        state.quizScore = 0;
+        state.anyWrong = false;
+        scoreBox.style.display = "block";
+        scoreBox.textContent = `${state.quizScore} / ${state.quizQuestions.length}`;
+        renderQuiz();
+      }
+      function renderQuiz() {
+        quizWrap.innerHTML = "";
+        const raw = state.quizQuestions[state.quizIndex];
+        const opts = raw.opts.map((o) => ({
+          text: o,
+          isCorrect: o === raw.correct,
+        }));
+        shuffleArray(opts);
+        const box = document.createElement("div");
+        box.className = "questionBox";
+        const q = document.createElement("div");
+        q.className = "questionText";
+        q.textContent = raw.q;
+        box.appendChild(q);
+        const optionsWrap = document.createElement("div");
+        optionsWrap.className = "options";
+        opts.forEach((opt) => {
+          const b = document.createElement("div");
+          b.className = "option";
+          b.textContent = opt.text;
+          b.onclick = () => handleQuizChoice(opt.isCorrect, b);
+          optionsWrap.appendChild(b);
+        });
+        box.appendChild(optionsWrap);
+        quizWrap.appendChild(box);
+        const prog = document.createElement("div");
+        prog.style.marginTop = "8px";
+        prog.style.color = "var(--muted)";
+        prog.textContent = `Question ${state.quizIndex + 1} of ${
+          state.quizQuestions.length
+        }`;
+        quizWrap.appendChild(prog);
+      }
+      function handleQuizChoice(isCorrect, btnEl) {
+        if (isCorrect) {
+          state.quizScore++;
+          scoreBox.textContent = `${state.quizScore} / ${state.quizQuestions.length}`;
+          showEmoji("smile");
+          btnEl.style.border = "2px solid rgba(46,204,113,0.18)";
+        } else {
+          state.anyWrong = true;
+          showEmoji("sad");
+          btnEl.style.border = "2px solid rgba(255,99,132,0.15)";
+        }
+        setTimeout(() => {
+          state.quizIndex++;
+          if (state.quizIndex < state.quizQuestions.length) renderQuiz();
+          else finishQuiz();
+        }, 700);
+      }
+      function finishQuiz() {
+        if (state.anyWrong || state.quizScore < state.quizQuestions.length) {
+          quizWrap.innerHTML = "";
+          const wrap = document.createElement("div");
+          wrap.style.textAlign = "center";
+          wrap.innerHTML = `<div style="font-weight:700;font-size:20px;margin-bottom:8px;">You finished — score: ${state.quizScore} / ${state.quizQuestions.length}</div>
+      <div style="color:var(--muted);margin-bottom:12px;">One of the answers was wrong — reload to try again.</div>`;
+          const reloadBtn = document.createElement("button");
+          reloadBtn.className = "btn";
+          reloadBtn.textContent = "Reload page to try again";
+          reloadBtn.onclick = () => location.reload();
+          wrap.appendChild(reloadBtn);
+          quizWrap.appendChild(wrap);
+          scoreBox.textContent = `${state.quizScore} / ${state.quizQuestions.length}`;
+        } else {
+          quizWrap.innerHTML = `<div style="text-align:center;font-weight:700;font-size:20px;">Perfect! ${state.quizScore} / ${state.quizQuestions.length}</div>`;
+          setTimeout(() => {
+            initPuzzle();
+            showStage("puzzle");
+            scoreBox.style.display = "none";
+          }, 700);
+        }
+      }
+
+      /* ========= Puzzle (robust cropping method) ========= */
+      function buildHeartSVG() {
+        return `<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ffd6ea'/><stop offset='1' stop-color='#ff9ecf'/></linearGradient></defs><rect width='100%' height='100%' fill='transparent'/><path d='M150 260 L120 230 C60 180 30 140 30 100 C30 60 60 40 95 40 C120 40 140 58 150 80 C160 58 180 40 205 40 C240 40 270 60 270 100 C270 140 240 180 180 230 L150 260 Z' fill='url(#g)' stroke='#ffa3d0' stroke-width='3' stroke-linejoin='round'/></svg>`;
+      }
+      function heartDataURI() {
+        return "data:image/svg+xml;utf8," + encodeURIComponent(buildHeartSVG());
+      }
+
+      function initPuzzle() {
+        puzzleGrid.innerHTML = "";
+        const N = state.puzzleSize,
+          total = N * N;
+        const arr = Array.from({ length: total }, (_, i) => i);
+        shuffleArray(arr);
+        state.pieces = arr.slice();
+        const dataURI = heartDataURI();
+        for (let pos = 0; pos < total; pos++) {
+          const piece = state.pieces[pos];
+          const row = Math.floor(piece / N),
+            col = piece % N;
+          const posX = (col / (N - 1)) * 100,
+            posY = (row / (N - 1)) * 100;
+          const tile = document.createElement("div");
+          tile.className = "pTile";
+          tile.draggable = true;
+          tile.dataset.pos = pos;
+          tile.dataset.piece = piece;
+          tile.style.backgroundImage = `url("${dataURI}")`;
+          tile.style.backgroundPosition = `${posX}% ${posY}%`;
+          tile.style.backgroundSize = `${N * 100}% ${N * 100}%`;
+          tile.addEventListener("dragstart", (e) =>
+            e.dataTransfer.setData("text/plain", tile.dataset.pos)
+          );
+          tile.addEventListener("dragover", (e) => e.preventDefault());
+          tile.addEventListener("drop", (e) => {
+            e.preventDefault();
+            const from = e.dataTransfer.getData("text/plain");
+            swapTiles(Number(from), Number(tile.dataset.pos));
+          });
+          tile.addEventListener("click", () => {
+            if (state.selectedTile === null) {
+              state.selectedTile = tile;
+              tile.style.outline = "4px solid rgba(255,106,166,0.16)";
+              tile.style.transform = "scale(.98)";
+            } else if (state.selectedTile === tile) {
+              tile.style.outline = "";
+              tile.style.transform = "";
+              state.selectedTile = null;
+            } else {
+              const from = state.selectedTile;
+              swapTiles(Number(from.dataset.pos), Number(tile.dataset.pos));
+              from.style.outline = "";
+              from.style.transform = "";
+              state.selectedTile = null;
+            }
+          });
+          puzzleGrid.appendChild(tile);
+        }
+      }
+      function swapTiles(fromPos, toPos) {
+        if (fromPos === toPos) return;
+        const a = puzzleGrid.querySelector(`[data-pos="${fromPos}"]`),
+          b = puzzleGrid.querySelector(`[data-pos="${toPos}"]`);
+        if (!a || !b) return;
+        const aPiece = Number(a.dataset.piece),
+          bPiece = Number(b.dataset.piece);
+        a.dataset.piece = bPiece;
+        b.dataset.piece = aPiece;
+        const N = state.puzzleSize;
+        a.style.backgroundPosition = `${((bPiece % N) / (N - 1)) * 100}% ${
+          (Math.floor(bPiece / N) / (N - 1)) * 100
+        }%`;
+        b.style.backgroundPosition = `${((aPiece % N) / (N - 1)) * 100}% ${
+          (Math.floor(aPiece / N) / (N - 1)) * 100
+        }%`;
+        checkPuzzleSolved();
+      }
+      function checkPuzzleSolved() {
+        const tiles = Array.from(puzzleGrid.children);
+        const solved = tiles.every((t, idx) => Number(t.dataset.piece) === idx);
+        if (solved) {
+          puzzleGrid.style.animation = "heartVibrate 2s ease-in-out";
+          setTimeout(() => {
+            puzzleGrid.style.animation = "";
+            startAnticipationSequence();
+          }, 2000);
+        }
+      }
+
+      /* Skip handler */
+      skipBtn.addEventListener("click", () => {
+        showToast("Skipped — moving on");
+        setTimeout(() => startAnticipationSequence(), 260);
+      });
+
+      /* Anticipation -> final */
+      function startAnticipationSequence() {
+        const dataURI = heartDataURI();
+        vibeHeart.innerHTML = `<img src="${dataURI}" alt="heart">`;
+        showStage("anticipation");
+        const img = vibeHeart.querySelector("img");
+        img.style.animation = "heartVibrate 2s ease-in-out";
+        setTimeout(() => {
+          blackout.style.opacity = "1";
+          blackout.setAttribute("aria-hidden", "false");
+        }, 2000);
+        setTimeout(() => {
+          blackout.style.opacity = "0";
+          blackout.setAttribute("aria-hidden", "true");
+          showStage("final");
+        }, 4000);
+      }
+
+      /* NO button simplified */
+      noBtn.addEventListener("click", () => {
+        state.noClicks = (state.noClicks || 0) + 1;
+        if (state.noClicks === 1) {
+          dareText.style.opacity = 0;
+          setTimeout(() => {
+            dareText.textContent = "I was joking 😅";
+            dareText.style.opacity = 1;
+          }, 220);
+        }
+        const i = (state.noClicks - 1) % state.noTexts.length;
+        noBtn.textContent = state.noTexts[i];
+      });
+
+      /* YES -> show GIF + message (no contract) */
+      yesBtn.addEventListener("click", () => {
+        // show celebrate screen with the requested Tenor GIF embed + message
+        showStage("celebrate");
+        // small confetti burst
+        runConfetti(60);
+      });
+
+      /* Confetti helper */
+      function runConfetti(count = 60) {
+        confetti.innerHTML = "";
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement("div");
+          el.style.position = "absolute";
+          el.style.left = Math.random() * 100 + "vw";
+          el.style.top = "-10vh";
+          el.style.width = 8 + Math.random() * 10 + "px";
+          el.style.height = 8 + Math.random() * 10 + "px";
+          el.style.background = `hsl(${Math.random() * 360},90%,65%)`;
+          el.style.opacity = Math.random() * 0.6 + 0.4;
+          el.style.borderRadius = Math.random() > 0.5 ? "50%" : "0";
+          confetti.appendChild(el);
+          const dur = 1400 + Math.random() * 1600;
+          el.animate(
+            [
+              { transform: `translateY(0) rotate(0deg)`, top: "-10vh" },
+              {
+                transform: `translateY(${120 + Math.random() * 80}vh) rotate(${
+                  Math.random() * 720
+                }deg)`,
+                top: "110vh",
+              },
+            ],
+            {
+              duration: dur,
+              easing: "cubic-bezier(.2,.8,.2,1)",
+              iterations: 1,
+              fill: "forwards",
+            }
+          );
+          setTimeout(() => el.remove(), dur + 200);
+        }
+      }
+
+      /* Helpers */
+      function showToast(text) {
+        const t = document.createElement("div");
+        t.textContent = text;
+        t.style.position = "fixed";
+        t.style.top = "10%";
+        t.style.left = "50%";
+        t.style.transform = "translateX(-50%)";
+        t.style.padding = "10px 14px";
+        t.style.borderRadius = "12px";
+        t.style.background = "white";
+        t.style.boxShadow = "0 8px 26px var(--shadow)";
+        t.style.fontFamily = '"Patrick Hand"';
+        document.body.appendChild(t);
+        setTimeout(() => (t.style.opacity = "0"), 900);
+        setTimeout(() => t.remove(), 1400);
+      }
+      function shuffleArray(a) {
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+      }
+
+      /* Small keyboard support for final */
+      document.addEventListener("keydown", (e) => {
+        if (document.getElementById("final").style.display !== "none") {
+          if (e.key.toLowerCase() === "y") yesBtn.click();
+          if (e.key.toLowerCase() === "n") noBtn.click();
+        }
+      });
+
+      /* Start on welcome */
+      showStage("welcome");
+    </script>
+  </body>
+</html>
