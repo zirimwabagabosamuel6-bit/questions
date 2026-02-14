@@ -3,283 +3,406 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>For Daniela 💗</title>
-
-    <!-- Fonts -->
+    <title>For Daniela — Valentine</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Playfair+Display:wght@400;700&family=Shadows+Into+Light&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Shadows+Into+Light&display=swap"
       rel="stylesheet"
     />
-
     <style>
       :root {
-        --bg1: #fff6fa;
-        --bg2: #ffeef7;
+        --bg: #fff6f8;
+        --paper: #fff6f2;
+        --ink: #2a1520;
+        --muted: #7a525d;
         --accent: #ff4d8b;
         --accent-2: #ff9ecf;
-        --muted: #6f4b58;
-        --paper: #fff9f6;
-        --shadow: rgba(12, 10, 14, 0.08);
+        --shadow: rgba(18, 12, 14, 0.14);
       }
 
-      /* Base */
+      /* base */
+      * {
+        box-sizing: border-box;
+      }
       html,
       body {
         height: 100%;
         margin: 0;
-        background: linear-gradient(140deg, var(--bg1), var(--bg2));
+        background: linear-gradient(150deg, #fff8fb, var(--bg));
         font-family: "Patrick Hand", "Shadows Into Light", system-ui,
           -apple-system, "Segoe UI", Roboto, Arial;
-        color: #2b1720;
+        color: var(--ink);
         -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
       }
-      * {
-        box-sizing: border-box;
+      a {
+        color: inherit;
       }
 
-      /* Score */
-      .score {
+      /* header */
+      .header {
         position: fixed;
-        top: 16px;
-        right: 16px;
-        z-index: 1200;
-        background: rgba(255, 255, 255, 0.12);
-        padding: 8px 12px;
-        border-radius: 14px;
+        left: 18px;
+        top: 14px;
+        z-index: 2200;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-family: "Shadows Into Light";
+        color: var(--accent);
+      }
+      .header .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(180deg, #fff4f8, #fff0f6);
+        box-shadow: 0 10px 34px var(--shadow);
+        border: 2px solid rgba(0, 0, 0, 0.04);
         font-weight: 700;
-        color: #2b1720;
-        box-shadow: 0 8px 20px var(--shadow);
-        font-family: "Patrick Hand";
+        font-size: 18px;
       }
 
-      /* Panels */
+      /* panels */
       .panel {
         min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 28px;
+        padding: 32px;
         text-align: center;
       }
       h1 {
         font-family: "Shadows Into Light", "Patrick Hand";
-        font-size: 40px;
+        font-size: 42px;
         margin: 6px 0 8px;
         color: var(--accent);
-        text-shadow: 0 2px 0 rgba(255, 255, 255, 0.6);
       }
       .lead {
-        font-size: 18px;
         color: var(--muted);
-        margin: 6px 0 14px;
+        margin: 6px 0 12px;
       }
 
-      /* Buttons */
+      /* buttons */
       .btn {
-        background: linear-gradient(180deg, var(--accent), var(--accent-2));
-        color: white;
-        border: none;
-        padding: 12px 18px;
-        border-radius: 14px;
-        box-shadow: 0 10px 30px rgba(255, 77, 139, 0.14);
         cursor: pointer;
-        font-weight: 700;
+        border-radius: 12px;
+        padding: 10px 14px;
+        border: 2px solid rgba(0, 0, 0, 0.06);
+        box-shadow: 0 12px 34px var(--shadow);
+        background: linear-gradient(180deg, #fff, #fff8fb);
         font-family: "Patrick Hand";
+        font-size: 16px;
       }
-      .btn:active {
-        transform: translateY(1px);
+      .btn.primary {
+        background: linear-gradient(180deg, var(--accent), var(--accent-2));
+        color: #fff;
+        font-weight: 800;
       }
-      .btn.no {
-        background: #fff5f8;
-        color: var(--accent);
-        border: 2px solid rgba(255, 77, 139, 0.08);
+      .btn.ghost {
+        background: transparent;
+        border: 2px dashed rgba(0, 0, 0, 0.06);
       }
 
-      /* Quiz */
+      /* small UI */
+      .score {
+        position: fixed;
+        right: 18px;
+        top: 18px;
+        background: transparent;
+        padding: 8px 12px;
+        border-radius: 12px;
+        box-shadow: 0 10px 26px var(--shadow);
+        font-weight: 800;
+        z-index: 2100;
+      }
+      .emoji {
+        position: fixed;
+        left: 50%;
+        top: 22px;
+        transform: translateX(-50%);
+        font-size: 22px;
+        opacity: 0;
+        transition: opacity 0.18s;
+        z-index: 2100;
+      }
+      .emoji.show {
+        opacity: 1;
+      }
+
+      /* quiz */
       .quizWrap {
         width: 100%;
-        max-width: 760px;
+        max-width: 820px;
         display: flex;
         flex-direction: column;
-        gap: 14px;
-        margin-top: 12px;
+        gap: 12px;
       }
-      .questionBox {
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.035),
-          rgba(255, 255, 255, 0.02)
-        );
-        padding: 12px;
-        border-radius: 12px;
+      .qCard {
+        background: transparent;
         text-align: left;
-        box-shadow: 0 12px 30px var(--shadow);
       }
-      .questionText {
-        font-weight: 700;
+      .question {
         font-size: 20px;
-        margin-bottom: 8px;
+        font-weight: 700;
       }
       .options {
         display: flex;
         flex-wrap: wrap;
-        gap: 12px;
+        gap: 10px;
       }
       .option {
-        background: white;
+        min-width: 140px;
         padding: 10px 12px;
-        border-radius: 12px;
-        min-width: 150px;
+        background: #fff;
+        border-radius: 10px;
         cursor: pointer;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        box-shadow: 0 12px 28px var(--shadow);
         text-align: center;
         font-weight: 700;
       }
 
-      /* Emoji overlay */
-      .emojiOverlay {
-        position: fixed;
-        inset: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 3000;
-        background: rgba(255, 255, 255, 0.15);
-        opacity: 0;
-        transform: scale(0.98);
-        transition: opacity 0.18s, transform 0.18s;
-        pointer-events: none;
-        font-size: 140px;
-      }
-      .emojiOverlay.show {
-        opacity: 1;
-        transform: scale(1);
-        pointer-events: auto;
-      }
-
-      /* Puzzle */
+      /* puzzle */
       .puzzleGrid {
         display: grid;
         grid-template-columns: repeat(3, 120px);
         gap: 8px;
-        margin-top: 12px;
         justify-content: center;
+        margin-top: 12px;
       }
       .pTile {
         width: 120px;
         height: 120px;
         border-radius: 12px;
-        overflow: hidden;
-        background: #fff;
+        background: white;
+        box-shadow: 0 12px 34px var(--shadow);
+        cursor: grab;
+        background-size: 300% 300%;
+        background-repeat: no-repeat;
         display: flex;
         align-items: center;
         justify-content: center;
-        cursor: grab;
-        box-shadow: 0 8px 26px var(--shadow);
-        background-size: 300% 300%;
-        background-repeat: no-repeat;
       }
       .pTile:active {
         cursor: grabbing;
         transform: scale(0.98);
       }
 
-      /* Skip button */
-      .skipWrap {
-        margin-top: 12px;
-      }
-      .skipBtn {
-        background: transparent;
-        border: 2px dashed rgba(255, 77, 139, 0.14);
+      /* final */
+      .finalTitle {
+        font-family: "Shadows Into Light";
+        font-size: 44px;
         color: var(--accent);
-        padding: 8px 12px;
-        border-radius: 12px;
-        cursor: pointer;
-        font-weight: 700;
+        letter-spacing: 0.6px;
+      }
+      .finalNote {
+        color: var(--muted);
+        margin-top: 8px;
       }
 
-      /* Heart vibrate */
-      @keyframes heartVibrate {
-        0% {
-          transform: translateY(0);
-        }
-        10% {
-          transform: translateY(-3px) rotate(-1deg) scale(1.01);
-        }
-        20% {
-          transform: translateY(2px);
-        }
-        30% {
-          transform: translateY(-2px);
-        }
-        100% {
-          transform: translateY(0);
-        }
-      }
-
-      /* Blackout */
+      /* blackout page transition */
       .blackout {
         position: fixed;
         inset: 0;
         background: #000;
         opacity: 0;
         pointer-events: none;
-        transition: opacity 0.28s ease;
-        z-index: 2500;
+        transition: opacity 0.32s ease;
+        z-index: 4000;
       }
 
-      /* Final question */
-      .finalTitle {
-        font-family: "Shadows Into Light";
-        font-size: 48px;
-        color: var(--accent);
-        letter-spacing: 1px;
-        margin: 0;
+      /* gift stage */
+      .giftStage {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 250, 252, 0.95),
+          rgba(255, 250, 252, 0.7)
+        );
+        z-index: 3000;
+        flex-direction: column;
+        padding: 28px;
       }
-      .smallNote {
-        font-size: 14px;
+      .giftGrid {
+        display: flex;
+        gap: 28px;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .giftBox {
+        width: 120px;
+        height: 120px;
+        border-radius: 14px;
+        background: linear-gradient(180deg, #fff, #fff6f6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.12);
+        cursor: pointer;
+        transition: transform 0.18s, box-shadow 0.18s;
+        border: 2px solid rgba(0, 0, 0, 0.04);
+      }
+      .giftBox:focus {
+        outline: 4px solid rgba(255, 90, 156, 0.12);
+      }
+      .giftBox:hover {
+        transform: translateY(-6px);
+      }
+      .giftIcon {
+        font-size: 44px;
+      }
+      .giftLabel {
+        margin-top: 12px;
+        font-weight: 800;
+        color: var(--muted);
+      }
+
+      /* no visible content hint (ambiguous) */
+      .giftHint {
+        font-size: 13px;
         color: var(--muted);
         margin-top: 10px;
       }
-      .finalActions {
-        margin-top: 20px;
-        display: flex;
-        gap: 14px;
-        align-items: center;
-        justify-content: center;
-        position: relative;
+
+      /* white flash during reveal */
+      .whiteFlash {
+        position: fixed;
+        inset: 0;
+        background: #fff;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.22s ease;
+        z-index: 3500;
       }
 
-      /* Celebration screen */
-      .celebrate {
-        min-height: 100vh;
-        display: flex;
+      /* reveal content */
+      .revealPanel {
+        position: fixed;
+        inset: 0;
+        display: none;
         align-items: center;
         justify-content: center;
+        z-index: 3600;
+        padding: 28px;
+        pointer-events: auto;
+      }
+      .contentCard {
+        width: min(920px, 96%);
+        max-width: 920px;
+        background: linear-gradient(180deg, #fff, #fff8fb);
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: 0 32px 90px rgba(0, 0, 0, 0.14);
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        font-family: "Patrick Hand";
+        position: relative;
+      }
+      .closeReveal {
+        position: absolute;
+        right: 18px;
+        top: 14px;
+      }
+
+      /* letter, notes, coupons */
+      .letter {
+        background: linear-gradient(180deg, var(--paper), #fffaf6);
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px dashed rgba(0, 0, 0, 0.04);
+        box-shadow: inset 0 8px 22px rgba(0, 0, 0, 0.02);
+        font-size: 16px;
+        line-height: 1.45;
+        color: var(--ink);
+        max-height: 520px;
+        overflow: auto;
+      }
+      .typewriter {
+        white-space: pre-wrap;
+        font-size: 16px;
+        line-height: 1.48;
+      }
+      .typewriterCursor {
+        display: inline-block;
+        width: 8px;
+        height: 18px;
+        background: var(--ink);
+        vertical-align: middle;
+        margin-left: 6px;
+        animation: blink 1s steps(2) infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      .notesList {
+        display: flex;
         flex-direction: column;
-        gap: 18px;
-        background: linear-gradient(140deg, #fffafc, #fff0f6);
+        gap: 8px;
       }
-      .celebrate h2 {
-        font-family: "Shadows Into Light";
-        color: var(--accent);
-        font-size: 36px;
-        margin: 0;
-        text-transform: none;
+      .noteBtn {
+        background: #fff;
+        border-radius: 12px;
+        padding: 10px 12px;
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        text-align: left;
       }
-      .gifFrame {
-        width: 360px;
-        max-width: 86vw;
-        height: 360px;
-        border-radius: 16px;
-        overflow: hidden;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
-        border: 6px solid rgba(255, 200, 220, 0.08);
-        background: white;
+      .couponList {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .coupon {
         display: flex;
         align-items: center;
+        justify-content: space-between;
+        background: linear-gradient(180deg, #fff, #fff6f6);
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+      }
+      .coupon .text {
+        font-weight: 800;
+      }
+      .redeem {
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 800;
+      }
+      .coupon.used {
+        opacity: 0.45;
+        transform: scale(0.98);
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
         justify-content: center;
+        background: linear-gradient(
+          rgba(15, 10, 12, 0.35),
+          rgba(15, 10, 12, 0.45)
+        );
+        z-index: 4000;
+      }
+      .modal .card {
+        width: min(640px, 92%);
+        background: var(--paper);
+        padding: 20px;
+        border-radius: 14px;
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.18);
       }
 
       /* confetti */
@@ -287,71 +410,72 @@
         position: fixed;
         inset: 0;
         pointer-events: none;
-        z-index: 2000;
+        z-index: 3800;
         overflow: hidden;
       }
 
       /* responsive */
-      @media (max-width: 520px) {
-        .puzzleGrid {
-          grid-template-columns: repeat(3, 84px);
-          gap: 6px;
+      @media (max-width: 880px) {
+        .giftGrid {
+          flex-direction: column;
         }
-        .pTile {
-          width: 84px;
-          height: 84px;
-          background-size: 300% 300%;
+        .giftBox {
+          width: 92px;
+          height: 92px;
         }
-        .finalTitle {
+        .giftIcon {
           font-size: 34px;
         }
-        .celebrate h2 {
-          font-size: 26px;
+        .contentCard {
+          padding: 14px;
         }
-        .gifFrame {
-          height: 260px;
+        .closeReveal {
+          right: 10px;
+          top: 10px;
         }
       }
     </style>
   </head>
   <body>
-    <!-- Score -->
+    <!-- header -->
+    <div class="header" aria-hidden="true">
+      <div class="logo">❤</div>
+      <div style="font-size: 13px; color: var(--muted)">for daniela</div>
+    </div>
+
+    <!-- UI helpers -->
     <div id="scoreBox" class="score" style="display: none">0 / 3</div>
-
-    <!-- Emoji overlay -->
-    <div id="emojiOverlay" class="emojiOverlay" aria-hidden="true"></div>
-
-    <!-- Blackout -->
+    <div id="emoji" class="emoji">😁</div>
     <div id="blackout" class="blackout" aria-hidden="true"></div>
-
-    <!-- Confetti -->
-    <div id="confetti" class="confetti"></div>
 
     <!-- WELCOME -->
     <section id="welcome" class="panel">
       <div>
-        <h1>Hey Daniela 💌</h1>
-        <p class="lead">I made something small for you.</p>
-        <div style="margin-top: 20px">
-          <button id="startBtn" class="btn">Enter</button>
+        <h1>hey daniela 💌</h1>
+        <p class="lead">i made something small for you — wanna try?</p>
+        <div style="margin-top: 18px">
+          <button id="startBtn" class="btn primary">enter</button>
         </div>
       </div>
     </section>
 
     <!-- QUIZ -->
     <section id="quiz" class="panel" style="display: none">
-      <div style="width: 100%; max-width: 880px">
-        <h1>Mini Quiz 🎧</h1>
+      <div style="width: 100%; max-width: 900px">
+        <h1>mini quiz 🎧</h1>
         <div id="quizWrap" class="quizWrap"></div>
-        <p
+        <div
           style="
-            font-family: Patrick Hand;
-            color: var(--muted);
-            margin-top: 8px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 12px;
           "
         >
-          Answer all 3 correctly to move on. If any are wrong you must reload to
-          try again.
+          <button id="quizSkip" class="btn ghost">skip quiz</button>
+        </div>
+        <p class="lead" style="margin-top: 10px">
+          answer 3/3 correctly to proceed — or skip if you want
         </p>
       </div>
     </section>
@@ -359,376 +483,218 @@
     <!-- PUZZLE -->
     <section id="puzzle" class="panel" style="display: none">
       <div>
-        <h1>Put the pieces together</h1>
-        <p class="lead">Drag or click-swap until the heart is whole.</p>
+        <h1>put the pieces together</h1>
+        <p class="lead">drag or click-swap until the heart is whole</p>
         <div id="puzzleGrid" class="puzzleGrid" aria-label="heart puzzle"></div>
-        <div class="skipWrap">
-          <button id="skipBtn" class="skipBtn">Skip puzzle</button>
+        <div style="text-align: center; margin-top: 12px">
+          <button id="puzzleSkip" class="btn ghost">skip puzzle</button>
         </div>
-        <p id="puzzleHint" class="smallNote">See how things come together?</p>
       </div>
     </section>
 
     <!-- ANTICIPATION -->
     <section id="anticipation" class="panel" style="display: none">
       <div>
-        <div id="vibeHeart" style="width: 260px; margin: auto"></div>
-        <p class="smallNote" style="margin-top: 14px">Almost there...</p>
+        <div id="vibeHeart" style="width: 220px; margin: auto"></div>
+        <p class="lead" style="margin-top: 12px">almost there...</p>
       </div>
     </section>
 
     <!-- FINAL -->
     <section id="final" class="panel" style="display: none">
       <div>
-        <div class="finalTitle" id="finalTitle">WILL YOU BE MY VALENTINE?</div>
-        <p id="dareText" class="smallNote">I dare you to try say no 😏</p>
-        <div id="finalActions" class="finalActions">
-          <button id="yesBtn" class="btn">YES 💗</button>
-          <button id="noBtn" class="btn no">NO 🙃</button>
+        <div class="finalTitle">WILL YOU BE MY VALENTINE?</div>
+        <p class="finalNote" id="dareText">i dare you to try say no 😏</p>
+        <div style="margin-top: 18px">
+          <button id="yesBtn" class="btn primary">YES →</button>
+          <button id="noBtn" class="btn" style="margin-left: 12px">NO</button>
         </div>
       </div>
     </section>
 
-    <!-- CELEBRATE (shown immediately when YES clicked) -->
-    <section id="celebrate" class="celebrate" style="display: none">
-      <div class="gifFrame" id="gifFrame">
-        <!-- Tenor embed for the GIF you asked for -->
-        <iframe
-          src="https://tenor.com/embed/15059732896688292128"
-          title="happy valentines gif"
-          width="100%"
-          height="100%"
-          frameborder="0"
-          allowfullscreen
-        ></iframe>
+    <!-- GIFT STAGE -->
+    <div
+      id="giftStage"
+      class="giftStage"
+      aria-hidden="true"
+      style="display: none"
+    >
+      <div style="text-align: center; margin-bottom: 14px">
+        <div
+          style="
+            font-family: 'Shadows Into Light';
+            font-size: 28px;
+            color: var(--accent);
+          "
+        >
+          choose one
+        </div>
+        <div class="giftHint">pick a box — guess what's inside</div>
       </div>
-      <h2>You are my Valentine now.</h2>
-    </section>
+
+      <div id="giftGrid" class="giftGrid" role="list" aria-label="gift boxes">
+        <!-- ambiguous boxes: no labels telling what's inside -->
+        <div
+          tabindex="0"
+          class="giftBox"
+          data-key="letter"
+          aria-label="gift box one"
+        >
+          <div class="giftIcon">❓</div>
+        </div>
+        <div
+          tabindex="0"
+          class="giftBox"
+          data-key="notes"
+          aria-label="gift box two"
+        >
+          <div class="giftIcon">❓</div>
+        </div>
+        <div
+          tabindex="0"
+          class="giftBox"
+          data-key="coupons"
+          aria-label="gift box three"
+        >
+          <div class="giftIcon">❓</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- white flash -->
+    <div id="whiteFlash" class="whiteFlash" aria-hidden="true"></div>
+
+    <!-- reveal panel -->
+    <div
+      id="revealPanel"
+      class="revealPanel"
+      style="display: none"
+      aria-hidden="true"
+    >
+      <div
+        class="contentCard"
+        role="dialog"
+        aria-modal="true"
+        aria-label="gift content"
+      >
+        <button id="closeReveal" class="btn closeReveal">Close</button>
+        <div id="contentArea"></div>
+      </div>
+    </div>
+
+    <!-- modal -->
+    <div
+      id="modal"
+      class="modal"
+      style="display: none"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="card">
+        <h4 id="modalTitle"></h4>
+        <p id="modalBody"></p>
+        <div style="text-align: right; margin-top: 12px">
+          <button id="modalClose" class="btn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- confetti -->
+    <div id="confetti" class="confetti"></div>
 
     <script>
-      /* ========= State & refs ========= */
-      const state = {
-        quizIndex: 0,
-        quizScore: 0,
-        anyWrong: false,
-        quizQuestions: [
-          {
-            q: "R&B — Who's my favorite artist?",
-            opts: ["Daniel Caesar", "Giveon", "Brent", "Frank Ocean"],
-            correct: "Frank Ocean",
-          },
-          {
-            q: "SDA Music — Who hits the vibe?",
-            opts: [
-              "Stand Music",
-              "For Him Ministries",
-              "Jehovah Shalom Acappella",
-              "Sweet Symphony",
-            ],
-            correct: "Sweet Symphony",
-          },
-          {
-            q: "Favorite woman artist?",
-            opts: ["H.E.R.", "Summer Walker", "Tems", "Idk"],
-            correct: "Idk",
-          },
-        ],
-        puzzleSize: 3,
-        pieces: [],
-        selectedTile: null,
-        noClicks: 0,
-        noTexts: [
-          "Are you sure?",
-          "Plz...",
-          "Pretty please?",
-          "I'll do anything...",
-        ],
-      };
+      /* ---------------- Data ---------------- */
+      const LOVE_LETTER = `Hey Daniela,
 
-      const startBtn = document.getElementById("startBtn");
-      const welcome = document.getElementById("welcome");
-      const quiz = document.getElementById("quiz");
-      const puzzle = document.getElementById("puzzle");
-      const anticipation = document.getElementById("anticipation");
-      const final = document.getElementById("final");
-      const celebrate = document.getElementById("celebrate");
+I've been sitting with a bunch of tiny memories of you — the way you laugh at the smallest things, that look you do when a joke actually lands, how you light up everyone around you. Just knowing you're out there makes my days better.
 
-      const quizWrap = document.getElementById("quizWrap");
-      const puzzleGrid = document.getElementById("puzzleGrid");
-      const skipBtn = document.getElementById("skipBtn");
-      const vibeHeart = document.getElementById("vibeHeart");
-      const blackout = document.getElementById("blackout");
+Being with you feels like discovering a new song I can't skip. We learn a little more about each other every day — about how to care, about how to stay steady when things get messy. I'm grateful for how we build, even when it's slow and messy and real.
 
-      const yesBtn = document.getElementById("yesBtn");
-      const noBtn = document.getElementById("noBtn");
-      const dareText = document.getElementById("dareText");
+So here's a small valentine — not just for today, but for every quiet thing we've shared and the stupid, beautiful moments still to come.
 
-      const scoreBox = document.getElementById("scoreBox");
-      const emojiOverlay = document.getElementById("emojiOverlay");
-      const confetti = document.getElementById("confetti");
+P.S. you don't get to say no. 😉
+— Ziri`;
 
-      /* ========= Helpers ========= */
-      function showStage(id) {
-        const sections = [
-          welcome,
-          quiz,
-          puzzle,
-          anticipation,
-          final,
-          celebrate,
-        ];
-        sections.forEach((s) => (s.style.display = s.id === id ? "" : "none"));
-      }
-      function showEmoji(type) {
-        emojiOverlay.textContent = type === "smile" ? "😁" : "😢";
-        emojiOverlay.classList.add("show");
-        setTimeout(() => emojiOverlay.classList.remove("show"), 900);
-      }
+      /* Open-when notes: verses (short, cited) */
+      const OPEN_WHEN = [
+        {
+          title: "Open when you're sad",
+          text: `"The LORD is near to the brokenhearted and saves the crushed in spirit." — Psalm 34:18`,
+        },
+        {
+          title: "Open when you miss me",
+          text: `"For I am sure that neither death nor life... will be able to separate us from the love of God." — Romans 8:38-39 (shortened)`,
+        },
+        {
+          title: "Open when you're hungry",
+          text: `"And my God will supply every need of yours according to his riches in glory in Christ Jesus." — Philippians 4:19`,
+        },
+        {
+          title: "Open when you need a laugh",
+          text: `"A joyful heart is good medicine, but a crushed spirit dries up the bones." — Proverbs 17:22`,
+        },
+        {
+          title: "Open when you need courage",
+          text: `"Be strong and courageous. Do not be frightened, and do not be dismayed, for the LORD your God is with you wherever you go." — Joshua 1:9`,
+        },
+      ];
 
-      /* ========= Start -> Quiz ========= */
-      startBtn.addEventListener("click", () => {
-        initQuiz();
-        showStage("quiz");
-      });
+      /* Coupons: replaced two items with a bucket-list day + prayer mention */
+      const COUPONS = [
+        {
+          id: "hug",
+          title: "1 Free Hug",
+          desc: "Redeem anytime. Warm. Long. Earned.",
+        },
+        {
+          id: "food",
+          title: "Food Date",
+          desc: "Pick a place. I’ll cover the food and the awkward small talk.",
+        },
+        {
+          id: "forehead",
+          title: "Forehead Kiss",
+          desc: "Complimentary forehead kiss when you least expect it.",
+        },
+        {
+          id: "bucket",
+          title: "Bucket-List Day",
+          desc: "Spend one day doing something from our bucket list — we’ll pray this will happen and then make it real.",
+        },
+        {
+          id: "right",
+          title: "'You Were Right' Pass",
+          desc: "Redeem it when you want me to admit you were right. I’ll do it.",
+        },
+      ];
 
-      /* ========= Quiz (shuffle options on render) ========= */
-      function initQuiz() {
-        state.quizIndex = 0;
-        state.quizScore = 0;
-        state.anyWrong = false;
-        scoreBox.style.display = "block";
-        scoreBox.textContent = `${state.quizScore} / ${state.quizQuestions.length}`;
-        renderQuiz();
-      }
-      function renderQuiz() {
-        quizWrap.innerHTML = "";
-        const raw = state.quizQuestions[state.quizIndex];
-        const opts = raw.opts.map((o) => ({
-          text: o,
-          isCorrect: o === raw.correct,
-        }));
-        shuffleArray(opts);
-        const box = document.createElement("div");
-        box.className = "questionBox";
-        const q = document.createElement("div");
-        q.className = "questionText";
-        q.textContent = raw.q;
-        box.appendChild(q);
-        const optionsWrap = document.createElement("div");
-        optionsWrap.className = "options";
-        opts.forEach((opt) => {
-          const b = document.createElement("div");
-          b.className = "option";
-          b.textContent = opt.text;
-          b.onclick = () => handleQuizChoice(opt.isCorrect, b);
-          optionsWrap.appendChild(b);
-        });
-        box.appendChild(optionsWrap);
-        quizWrap.appendChild(box);
-        const prog = document.createElement("div");
-        prog.style.marginTop = "8px";
-        prog.style.color = "var(--muted)";
-        prog.textContent = `Question ${state.quizIndex + 1} of ${
-          state.quizQuestions.length
-        }`;
-        quizWrap.appendChild(prog);
-      }
-      function handleQuizChoice(isCorrect, btnEl) {
-        if (isCorrect) {
-          state.quizScore++;
-          scoreBox.textContent = `${state.quizScore} / ${state.quizQuestions.length}`;
-          showEmoji("smile");
-          btnEl.style.border = "2px solid rgba(46,204,113,0.18)";
-        } else {
-          state.anyWrong = true;
-          showEmoji("sad");
-          btnEl.style.border = "2px solid rgba(255,99,132,0.15)";
-        }
-        setTimeout(() => {
-          state.quizIndex++;
-          if (state.quizIndex < state.quizQuestions.length) renderQuiz();
-          else finishQuiz();
-        }, 700);
-      }
-      function finishQuiz() {
-        if (state.anyWrong || state.quizScore < state.quizQuestions.length) {
-          quizWrap.innerHTML = "";
-          const wrap = document.createElement("div");
-          wrap.style.textAlign = "center";
-          wrap.innerHTML = `<div style="font-weight:700;font-size:20px;margin-bottom:8px;">You finished — score: ${state.quizScore} / ${state.quizQuestions.length}</div>
-      <div style="color:var(--muted);margin-bottom:12px;">One of the answers was wrong — reload to try again.</div>`;
-          const reloadBtn = document.createElement("button");
-          reloadBtn.className = "btn";
-          reloadBtn.textContent = "Reload page to try again";
-          reloadBtn.onclick = () => location.reload();
-          wrap.appendChild(reloadBtn);
-          quizWrap.appendChild(wrap);
-          scoreBox.textContent = `${state.quizScore} / ${state.quizQuestions.length}`;
-        } else {
-          quizWrap.innerHTML = `<div style="text-align:center;font-weight:700;font-size:20px;">Perfect! ${state.quizScore} / ${state.quizQuestions.length}</div>`;
-          setTimeout(() => {
-            initPuzzle();
-            showStage("puzzle");
-            scoreBox.style.display = "none";
-          }, 700);
+      /* utilities */
+      function shuffle(a) {
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
         }
       }
-
-      /* ========= Puzzle (robust cropping method) ========= */
-      function buildHeartSVG() {
-        return `<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ffd6ea'/><stop offset='1' stop-color='#ff9ecf'/></linearGradient></defs><rect width='100%' height='100%' fill='transparent'/><path d='M150 260 L120 230 C60 180 30 140 30 100 C30 60 60 40 95 40 C120 40 140 58 150 80 C160 58 180 40 205 40 C240 40 270 60 270 100 C270 140 240 180 180 230 L150 260 Z' fill='url(#g)' stroke='#ffa3d0' stroke-width='3' stroke-linejoin='round'/></svg>`;
-      }
-      function heartDataURI() {
-        return "data:image/svg+xml;utf8," + encodeURIComponent(buildHeartSVG());
-      }
-
-      function initPuzzle() {
-        puzzleGrid.innerHTML = "";
-        const N = state.puzzleSize,
-          total = N * N;
-        const arr = Array.from({ length: total }, (_, i) => i);
-        shuffleArray(arr);
-        state.pieces = arr.slice();
-        const dataURI = heartDataURI();
-        for (let pos = 0; pos < total; pos++) {
-          const piece = state.pieces[pos];
-          const row = Math.floor(piece / N),
-            col = piece % N;
-          const posX = (col / (N - 1)) * 100,
-            posY = (row / (N - 1)) * 100;
-          const tile = document.createElement("div");
-          tile.className = "pTile";
-          tile.draggable = true;
-          tile.dataset.pos = pos;
-          tile.dataset.piece = piece;
-          tile.style.backgroundImage = `url("${dataURI}")`;
-          tile.style.backgroundPosition = `${posX}% ${posY}%`;
-          tile.style.backgroundSize = `${N * 100}% ${N * 100}%`;
-          tile.addEventListener("dragstart", (e) =>
-            e.dataTransfer.setData("text/plain", tile.dataset.pos)
-          );
-          tile.addEventListener("dragover", (e) => e.preventDefault());
-          tile.addEventListener("drop", (e) => {
-            e.preventDefault();
-            const from = e.dataTransfer.getData("text/plain");
-            swapTiles(Number(from), Number(tile.dataset.pos));
-          });
-          tile.addEventListener("click", () => {
-            if (state.selectedTile === null) {
-              state.selectedTile = tile;
-              tile.style.outline = "4px solid rgba(255,106,166,0.16)";
-              tile.style.transform = "scale(.98)";
-            } else if (state.selectedTile === tile) {
-              tile.style.outline = "";
-              tile.style.transform = "";
-              state.selectedTile = null;
-            } else {
-              const from = state.selectedTile;
-              swapTiles(Number(from.dataset.pos), Number(tile.dataset.pos));
-              from.style.outline = "";
-              from.style.transform = "";
-              state.selectedTile = null;
-            }
-          });
-          puzzleGrid.appendChild(tile);
-        }
-      }
-      function swapTiles(fromPos, toPos) {
-        if (fromPos === toPos) return;
-        const a = puzzleGrid.querySelector(`[data-pos="${fromPos}"]`),
-          b = puzzleGrid.querySelector(`[data-pos="${toPos}"]`);
-        if (!a || !b) return;
-        const aPiece = Number(a.dataset.piece),
-          bPiece = Number(b.dataset.piece);
-        a.dataset.piece = bPiece;
-        b.dataset.piece = aPiece;
-        const N = state.puzzleSize;
-        a.style.backgroundPosition = `${((bPiece % N) / (N - 1)) * 100}% ${
-          (Math.floor(bPiece / N) / (N - 1)) * 100
-        }%`;
-        b.style.backgroundPosition = `${((aPiece % N) / (N - 1)) * 100}% ${
-          (Math.floor(aPiece / N) / (N - 1)) * 100
-        }%`;
-        checkPuzzleSolved();
-      }
-      function checkPuzzleSolved() {
-        const tiles = Array.from(puzzleGrid.children);
-        const solved = tiles.every((t, idx) => Number(t.dataset.piece) === idx);
-        if (solved) {
-          puzzleGrid.style.animation = "heartVibrate 2s ease-in-out";
-          setTimeout(() => {
-            puzzleGrid.style.animation = "";
-            startAnticipationSequence();
-          }, 2000);
-        }
-      }
-
-      /* Skip handler */
-      skipBtn.addEventListener("click", () => {
-        showToast("Skipped — moving on");
-        setTimeout(() => startAnticipationSequence(), 260);
-      });
-
-      /* Anticipation -> final */
-      function startAnticipationSequence() {
-        const dataURI = heartDataURI();
-        vibeHeart.innerHTML = `<img src="${dataURI}" alt="heart">`;
-        showStage("anticipation");
-        const img = vibeHeart.querySelector("img");
-        img.style.animation = "heartVibrate 2s ease-in-out";
-        setTimeout(() => {
-          blackout.style.opacity = "1";
-          blackout.setAttribute("aria-hidden", "false");
-        }, 2000);
-        setTimeout(() => {
-          blackout.style.opacity = "0";
-          blackout.setAttribute("aria-hidden", "true");
-          showStage("final");
-        }, 4000);
-      }
-
-      /* NO button simplified */
-      noBtn.addEventListener("click", () => {
-        state.noClicks = (state.noClicks || 0) + 1;
-        if (state.noClicks === 1) {
-          dareText.style.opacity = 0;
-          setTimeout(() => {
-            dareText.textContent = "I was joking 😅";
-            dareText.style.opacity = 1;
-          }, 220);
-        }
-        const i = (state.noClicks - 1) % state.noTexts.length;
-        noBtn.textContent = state.noTexts[i];
-      });
-
-      /* YES -> show GIF + message (no contract) */
-      yesBtn.addEventListener("click", () => {
-        // show celebrate screen with the requested Tenor GIF embed + message
-        showStage("celebrate");
-        // small confetti burst
-        runConfetti(60);
-      });
-
-      /* Confetti helper */
       function runConfetti(count = 60) {
-        confetti.innerHTML = "";
+        const conf = document.getElementById("confetti");
+        conf.innerHTML = "";
         for (let i = 0; i < count; i++) {
           const el = document.createElement("div");
           el.style.position = "absolute";
           el.style.left = Math.random() * 100 + "vw";
-          el.style.top = "-10vh";
-          el.style.width = 8 + Math.random() * 10 + "px";
-          el.style.height = 8 + Math.random() * 10 + "px";
-          el.style.background = `hsl(${Math.random() * 360},90%,65%)`;
-          el.style.opacity = Math.random() * 0.6 + 0.4;
+          el.style.top = "-12vh";
+          el.style.width = 6 + Math.random() * 12 + "px";
+          el.style.height = 6 + Math.random() * 12 + "px";
+          el.style.background = `hsl(${Math.random() * 360},80%,60%)`;
           el.style.borderRadius = Math.random() > 0.5 ? "50%" : "0";
-          confetti.appendChild(el);
-          const dur = 1400 + Math.random() * 1600;
+          conf.appendChild(el);
+          const dur = 900 + Math.random() * 1100;
           el.animate(
             [
-              { transform: `translateY(0) rotate(0deg)`, top: "-10vh" },
+              { transform: "translateY(0) rotate(0deg)", top: "-12vh" },
               {
-                transform: `translateY(${120 + Math.random() * 80}vh) rotate(${
+                transform: `translateY(${110 + Math.random() * 80}vh) rotate(${
                   Math.random() * 720
                 }deg)`,
                 top: "110vh",
@@ -744,41 +710,549 @@
           setTimeout(() => el.remove(), dur + 200);
         }
       }
-
-      /* Helpers */
-      function showToast(text) {
-        const t = document.createElement("div");
-        t.textContent = text;
-        t.style.position = "fixed";
-        t.style.top = "10%";
-        t.style.left = "50%";
-        t.style.transform = "translateX(-50%)";
-        t.style.padding = "10px 14px";
-        t.style.borderRadius = "12px";
-        t.style.background = "white";
-        t.style.boxShadow = "0 8px 26px var(--shadow)";
-        t.style.fontFamily = '"Patrick Hand"';
-        document.body.appendChild(t);
-        setTimeout(() => (t.style.opacity = "0"), 900);
-        setTimeout(() => t.remove(), 1400);
-      }
-      function shuffleArray(a) {
-        for (let i = a.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [a[i], a[j]] = [a[j], a[i]];
-        }
+      function playRustle() {
+        try {
+          const C = window.AudioContext || window.webkitAudioContext;
+          const ctx = new C();
+          const bs = ctx.sampleRate * 0.12;
+          const buff = ctx.createBuffer(1, bs, ctx.sampleRate);
+          const d = buff.getChannelData(0);
+          for (let i = 0; i < bs; i++) {
+            d[i] = (Math.random() * 2 - 1) * Math.exp((-i / bs) * 3) * 0.08;
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buff;
+          const g = ctx.createGain();
+          g.gain.value = 0.12;
+          src.connect(g);
+          g.connect(ctx.destination);
+          src.start();
+          src.stop(ctx.currentTime + 0.12);
+        } catch (e) {}
       }
 
-      /* Small keyboard support for final */
-      document.addEventListener("keydown", (e) => {
-        if (document.getElementById("final").style.display !== "none") {
-          if (e.key.toLowerCase() === "y") yesBtn.click();
-          if (e.key.toLowerCase() === "n") noBtn.click();
+      /* ---------------- DOM & flow (attach after load) ---------------- */
+      document.addEventListener("DOMContentLoaded", () => {
+        // elements
+        const startBtn = document.getElementById("startBtn");
+        const quizWrap = document.getElementById("quizWrap");
+        const quizSkip = document.getElementById("quizSkip");
+        const puzzleGrid = document.getElementById("puzzleGrid");
+        const puzzleSkip = document.getElementById("puzzleSkip");
+        const vibeHeart = document.getElementById("vibeHeart");
+        const blackout = document.getElementById("blackout");
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const giftStage = document.getElementById("giftStage");
+        const giftBoxes = Array.from(document.querySelectorAll(".giftBox"));
+        const whiteFlash = document.getElementById("whiteFlash");
+        const revealPanel = document.getElementById("revealPanel");
+        const contentArea = document.getElementById("contentArea");
+        const closeReveal = document.getElementById("closeReveal");
+        const modal = document.getElementById("modal");
+        const modalClose = document.getElementById("modalClose");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalBody = document.getElementById("modalBody");
+        const scoreBox = document.getElementById("scoreBox");
+        const emoji = document.getElementById("emoji");
+
+        // state
+        const state = {
+          quizIndex: 0,
+          quizScore: 0,
+          anyWrong: false,
+          quizQuestions: [
+            {
+              q: "R&B — Who's my favorite artist?",
+              opts: ["Daniel Caesar", "Giveon", "Brent", "Frank Ocean"],
+              correct: "Frank Ocean",
+            },
+            {
+              q: "SDA Music — Who hits the vibe?",
+              opts: [
+                "Stand Music",
+                "For Him Ministries",
+                "Jehovah Shalom Acappella",
+                "Sweet Symphony",
+              ],
+              correct: "Sweet Symphony",
+            },
+            {
+              q: "Favorite woman artist?",
+              opts: ["H.E.R.", "Summer Walker", "Tems", "Idk"],
+              correct: "Idk",
+            },
+          ],
+          puzzleSize: 3,
+          pieces: [],
+          selectedTile: null,
+          puzzleSolved: false,
+          noClicks: 0,
+          noTexts: [
+            "are you sure?",
+            "plz...",
+            "pretty please?",
+            "i'll do anything...",
+          ],
+        };
+
+        /* small helper: perform a black fade transition before switching panels */
+        function transitionTo(panelId) {
+          return new Promise((resolve) => {
+            // fade to black
+            blackout.style.transition = "opacity .32s ease";
+            blackout.style.opacity = "1";
+            blackout.setAttribute("aria-hidden", "false");
+            setTimeout(() => {
+              // hide all main panels
+              ["welcome", "quiz", "puzzle", "anticipation", "final"].forEach(
+                (id) => (document.getElementById(id).style.display = "none")
+              );
+              // hide gifts/reveal by default
+              giftStage.style.display = "none";
+              revealPanel.style.display = "none";
+              // show target panel (if panelId is 'gifts' use giftStage)
+              if (panelId === "gifts") {
+                giftStage.style.display = "flex";
+                giftStage.setAttribute("aria-hidden", "false");
+              } else {
+                const el = document.getElementById(panelId);
+                if (el) el.style.display = "";
+              }
+              // small pause to let DOM paint, then fade back
+              requestAnimationFrame(() => {
+                setTimeout(() => {
+                  blackout.style.opacity = "0";
+                  blackout.setAttribute("aria-hidden", "true");
+                  resolve();
+                }, 60);
+              });
+            }, 360);
+          });
         }
+
+        function showEmoji(kind) {
+          emoji.textContent = kind === "smile" ? "😁" : "😢";
+          emoji.classList.add("show");
+          setTimeout(() => emoji.classList.remove("show"), 900);
+        }
+
+        /* --------- Quiz flow --------- */
+        startBtn.addEventListener("click", () =>
+          transitionTo("quiz").then(() => initQuiz())
+        );
+
+        function initQuiz() {
+          state.quizIndex = 0;
+          state.quizScore = 0;
+          state.anyWrong = false;
+          scoreBox.style.display = "block";
+          scoreBox.textContent = `${state.quizScore} / ${state.quizQuestions.length}`;
+          renderQuiz();
+        }
+        function renderQuiz() {
+          quizWrap.innerHTML = "";
+          const q = state.quizQuestions[state.quizIndex];
+          const opts = q.opts.map((o) => ({ text: o, ok: o === q.correct }));
+          shuffle(opts);
+          const card = document.createElement("div");
+          card.className = "qCard";
+          const qEl = document.createElement("div");
+          qEl.className = "question";
+          qEl.textContent = q.q;
+          const owrap = document.createElement("div");
+          owrap.className = "options";
+          opts.forEach((opt) => {
+            const b = document.createElement("div");
+            b.className = "option";
+            b.tabIndex = 0;
+            b.textContent = opt.text;
+            b.addEventListener("click", () => pick(opt.ok, b));
+            b.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") pick(opt.ok, b);
+            });
+            owrap.appendChild(b);
+          });
+          card.appendChild(qEl);
+          card.appendChild(owrap);
+          quizWrap.appendChild(card);
+          const prog = document.createElement("div");
+          prog.style.color = "var(--muted)";
+          prog.style.marginTop = "8px";
+          prog.textContent = `Question ${state.quizIndex + 1} of ${
+            state.quizQuestions.length
+          }`;
+          quizWrap.appendChild(prog);
+        }
+        function pick(ok, el) {
+          if (ok) {
+            state.quizScore++;
+            scoreBox.textContent = `${state.quizScore} / ${state.quizQuestions.length}`;
+            showEmoji("smile");
+            el.style.border = "2px solid rgba(46,204,113,0.18)";
+          } else {
+            state.anyWrong = true;
+            showEmoji("sad");
+            el.style.border = "2px solid rgba(255,99,132,0.16)";
+          }
+          setTimeout(() => {
+            state.quizIndex++;
+            if (state.quizIndex < state.quizQuestions.length) renderQuiz();
+            else finishQuiz();
+          }, 700);
+        }
+        function finishQuiz() {
+          if (state.anyWrong || state.quizScore < state.quizQuestions.length) {
+            quizWrap.innerHTML = "";
+            const wrap = document.createElement("div");
+            wrap.style.textAlign = "center";
+            wrap.innerHTML = `<div style="font-weight:800;font-size:18px;margin-bottom:8px;">You finished — score: ${state.quizScore} / ${state.quizQuestions.length}</div>
+        <div style="color:var(--muted);margin-bottom:12px;">One answer was wrong — reload to try again.</div>`;
+            const r = document.createElement("button");
+            r.className = "btn";
+            r.textContent = "Reload to try again";
+            r.addEventListener("click", () => location.reload());
+            wrap.appendChild(r);
+            quizWrap.appendChild(wrap);
+          } else {
+            quizWrap.innerHTML = `<div style="text-align:center;font-weight:800;font-size:18px;">Perfect! ${state.quizScore} / ${state.quizQuestions.length}</div>`;
+            setTimeout(() => {
+              initPuzzle();
+              transitionTo("puzzle");
+              scoreBox.style.display = "none";
+            }, 700);
+          }
+        }
+        quizSkip.addEventListener("click", () => {
+          initPuzzle();
+          transitionTo("puzzle");
+          scoreBox.style.display = "none";
+        });
+
+        /* --------- Puzzle flow --------- */
+        function buildHeartSVG() {
+          return `<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ffd6ea'/><stop offset='1' stop-color='#ff9ecf'/></linearGradient></defs><rect width='100%' height='100%' fill='transparent'/><path d='M150 260 L120 230 C60 180 30 140 30 100 C30 60 60 40 95 40 C120 40 140 58 150 80 C160 58 180 40 205 40 C240 40 270 60 270 100 C270 140 240 180 180 230 L150 260 Z' fill='url(#g)' stroke='#ffa3d0' stroke-width='3' stroke-linejoin='round'/></svg>`;
+        }
+        function heartDataURI() {
+          return (
+            "data:image/svg+xml;utf8," + encodeURIComponent(buildHeartSVG())
+          );
+        }
+
+        function initPuzzle() {
+          puzzleGrid.innerHTML = "";
+          state.puzzleSolved = false;
+          state.selectedTile = null;
+          const N = state.puzzleSize;
+          const total = N * N;
+          const arr = Array.from({ length: total }, (_, i) => i);
+          shuffle(arr);
+          state.pieces = arr.slice();
+          const dataURI = heartDataURI();
+          for (let pos = 0; pos < total; pos++) {
+            const piece = state.pieces[pos];
+            const row = Math.floor(piece / N),
+              col = piece % N;
+            const posX = (col / (N - 1)) * 100,
+              posY = (row / (N - 1)) * 100;
+            const tile = document.createElement("div");
+            tile.className = "pTile";
+            tile.draggable = true;
+            tile.dataset.pos = pos;
+            tile.dataset.piece = piece;
+            tile.style.backgroundImage = `url("${dataURI}")`;
+            tile.style.backgroundPosition = `${posX}% ${posY}%`;
+            tile.style.backgroundSize = `${N * 100}% ${N * 100}%`;
+            tile.addEventListener("dragstart", (e) =>
+              e.dataTransfer.setData("text/plain", tile.dataset.pos)
+            );
+            tile.addEventListener("dragover", (e) => e.preventDefault());
+            tile.addEventListener("drop", (e) => {
+              e.preventDefault();
+              const from = e.dataTransfer.getData("text/plain");
+              swapTiles(Number(from), Number(tile.dataset.pos));
+            });
+            tile.addEventListener("click", () => {
+              if (!state.selectedTile) {
+                state.selectedTile = tile;
+                tile.style.outline = "4px solid rgba(0,0,0,0.08)";
+                tile.style.transform = "scale(.98)";
+              } else if (state.selectedTile === tile) {
+                tile.style.outline = "";
+                tile.style.transform = "";
+                state.selectedTile = null;
+              } else {
+                const from = state.selectedTile;
+                swapTiles(Number(from.dataset.pos), Number(tile.dataset.pos));
+                from.style.outline = "";
+                from.style.transform = "";
+                state.selectedTile = null;
+              }
+            });
+            puzzleGrid.appendChild(tile);
+          }
+        }
+        function swapTiles(fromPos, toPos) {
+          if (fromPos === toPos) return;
+          const a = puzzleGrid.querySelector(`[data-pos="${fromPos}"]`),
+            b = puzzleGrid.querySelector(`[data-pos="${toPos}"]`);
+          if (!a || !b) return;
+          const aPiece = Number(a.dataset.piece),
+            bPiece = Number(b.dataset.piece);
+          a.dataset.piece = bPiece;
+          b.dataset.piece = aPiece;
+          const N = state.puzzleSize;
+          a.style.backgroundPosition = `${((bPiece % N) / (N - 1)) * 100}% ${
+            (Math.floor(bPiece / N) / (N - 1)) * 100
+          }%`;
+          b.style.backgroundPosition = `${((aPiece % N) / (N - 1)) * 100}% ${
+            (Math.floor(aPiece / N) / (N - 1)) * 100
+          }%`;
+          checkPuzzleSolved();
+        }
+        function checkPuzzleSolved() {
+          if (state.puzzleSolved) return;
+          const tiles = Array.from(puzzleGrid.children);
+          let ok = true;
+          for (let i = 0; i < tiles.length; i++) {
+            if (Number(tiles[i].dataset.piece) !== i) {
+              ok = false;
+              break;
+            }
+          }
+          if (ok) {
+            state.puzzleSolved = true;
+            puzzleGrid.style.animation = "heartShake 1.8s ease-in-out";
+            setTimeout(() => {
+              puzzleGrid.style.animation = "";
+              transitionTo("anticipation").then(() =>
+                setTimeout(() => transitionTo("final"), 1600)
+              );
+            }, 1200);
+          }
+        }
+        puzzleSkip.addEventListener("click", () => {
+          playRustle();
+          transitionTo("anticipation").then(() =>
+            setTimeout(() => transitionTo("final"), 1600)
+          );
+        });
+
+        /* --------- final yes/no --------- */
+        noBtn.addEventListener("click", () => {
+          state.noClicks = (state.noClicks || 0) + 1;
+          if (state.noClicks === 1) {
+            document.getElementById("dareText").style.opacity = 0;
+            setTimeout(() => {
+              document.getElementById("dareText").textContent =
+                "i was joking 😅";
+              document.getElementById("dareText").style.opacity = 1;
+            }, 220);
+          }
+          const i = (state.noClicks - 1) % state.noTexts.length;
+          noBtn.textContent = state.noTexts[i];
+        });
+
+        yesBtn.addEventListener("click", () => {
+          // explicit transition to gifts
+          transitionTo("gifts").then(() => {
+            // giftStage visible after transition via transitionTo
+            // focus first gift for keyboard users
+            const first = document.querySelector(".giftBox");
+            if (first) first.focus();
+          });
+        });
+
+        /* --------- gift box interactions --------- */
+        const giftBoxesEls = Array.from(document.querySelectorAll(".giftBox"));
+        giftBoxesEls.forEach((box) => {
+          box.addEventListener("click", onGiftClick);
+          box.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onGiftClick.call(box);
+            }
+          });
+        });
+
+        function onGiftClick(e) {
+          const key = this.dataset.key;
+          playRustle();
+          this.style.transform = "scale(.98)";
+          setTimeout(() => (this.style.transform = ""), 160);
+          runConfetti(80);
+
+          // white flash then reveal content
+          const wf = document.getElementById("whiteFlash");
+          wf.style.opacity = "1";
+          setTimeout(() => {
+            wf.style.opacity = "0";
+            // hide giftStage then show reveal panel
+            giftStage.style.display = "none";
+            revealPanel.style.display = "flex";
+            revealPanel.setAttribute("aria-hidden", "false");
+            if (key === "letter") showLetter();
+            else if (key === "notes") showNotes();
+            else if (key === "coupons") showCoupons();
+          }, 600);
+        }
+
+        // close reveal (returns to gift stage)
+        closeReveal.addEventListener("click", () => {
+          revealPanel.style.display = "none";
+          setTimeout(() => {
+            giftStage.style.display = "flex";
+            giftStage.setAttribute("aria-hidden", "false");
+            // refocus first
+            const first = document.querySelector(".giftBox");
+            if (first) first.focus();
+          }, 220);
+        });
+
+        /* --------- content: letter / notes / coupons --------- */
+        let letterTimer = null;
+        function showLetter() {
+          contentArea.innerHTML = `
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <div style="flex:1">
+          <div style="font-weight:900;font-size:20px;margin-bottom:8px">Love Letter</div>
+          <div class="letter"><div class="typewriter" id="letterText"></div><div id="letterCursor" class="typewriterCursor" aria-hidden="true"></div></div>
+          <div style="margin-top:12px;display:flex;gap:12px">
+            <button id="letterReplay" class="btn">Replay</button>
+            <button id="letterDownload" class="btn">Save as .txt</button>
+          </div>
+        </div>
+      </div>`;
+          startLetter();
+          document
+            .getElementById("letterReplay")
+            .addEventListener("click", startLetter);
+          document
+            .getElementById("letterDownload")
+            .addEventListener("click", () => {
+              const blob = new Blob([LOVE_LETTER], { type: "text/plain" });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = "love-letter.txt";
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              URL.revokeObjectURL(url);
+            });
+        }
+        function startLetter() {
+          const letterEl = document.getElementById("letterText");
+          const letterCursor = document.getElementById("letterCursor");
+          if (!letterEl || !letterCursor) return;
+          letterEl.textContent = "";
+          letterCursor.style.display = "inline-block";
+          let idx = 0;
+          if (letterTimer) clearInterval(letterTimer);
+          letterTimer = setInterval(() => {
+            idx++;
+            letterEl.textContent = LOVE_LETTER.slice(0, idx);
+            if (idx >= LOVE_LETTER.length) {
+              clearInterval(letterTimer);
+              letterCursor.style.display = "none";
+            }
+          }, 24);
+        }
+
+        function showNotes() {
+          contentArea.innerHTML = `
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <div style="flex:1">
+          <div style="font-weight:900;font-size:20px;margin-bottom:8px">Open-When Notes</div>
+          <div class="notesList" id="notesList"></div>
+          <div style="margin-top:10px;color:var(--muted);font-size:13px">Each note is a verse — open and hold it close.</div>
+        </div>
+      </div>`;
+          const notesList = document.getElementById("notesList");
+          OPEN_WHEN.forEach((n) => {
+            const btn = document.createElement("button");
+            btn.className = "noteBtn";
+            btn.innerHTML = `<strong>${n.title}</strong><div style="font-size:13px;color:var(--muted);margin-top:6px">click to open</div>`;
+            btn.addEventListener("click", () => openModal(n.title, n.text));
+            btn.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openModal(n.title, n.text);
+              }
+            });
+            notesList.appendChild(btn);
+          });
+        }
+
+        function showCoupons() {
+          contentArea.innerHTML = `
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <div style="flex:1">
+          <div style="font-weight:900;font-size:20px;margin-bottom:8px">Coupon Book</div>
+          <div class="couponList" id="couponList"></div>
+          <div style="margin-top:10px;color:var(--muted);font-size:13px">Click redeem to mark a coupon used.</div>
+        </div>
+      </div>`;
+          const couponList = document.getElementById("couponList");
+          COUPONS.forEach((c) => {
+            const row = document.createElement("div");
+            row.className = "coupon";
+            row.id = "coupon-" + c.id;
+            row.innerHTML = `<div class="text">${c.title}<div style="font-size:13px;color:var(--muted);font-weight:600;margin-top:6px">${c.desc}</div></div>
+        <div><button class="redeem btn" data-id="${c.id}">Redeem</button></div>`;
+            couponList.appendChild(row);
+          });
+          couponList
+            .querySelectorAll(".redeem")
+            .forEach((btn) =>
+              btn.addEventListener("click", () => redeemCoupon(btn.dataset.id))
+            );
+        }
+        function redeemCoupon(id) {
+          const el = document.getElementById("coupon-" + id);
+          if (!el) return;
+          if (el.classList.contains("used")) {
+            openModal("Already used", "You already used this coupon.");
+            return;
+          }
+          el.classList.add("used");
+          el.style.transition = "transform .18s, opacity .18s";
+          el.style.transform = "scale(.98)";
+          setTimeout(() => (el.style.transform = ""), 180);
+          openModal(
+            "Coupon Redeemed",
+            `You redeemed: ${COUPONS.find((c) => c.id === id).title}\n\n${
+              COUPONS.find((c) => c.id === id).desc
+            }`
+          );
+        }
+
+        /* modal */
+        function openModal(title, body) {
+          modal.querySelector("h4").textContent = title;
+          modal.querySelector("p").textContent = body;
+          modal.style.display = "flex";
+          modal.setAttribute("aria-hidden", "false");
+          modalClose.focus();
+        }
+        function closeModal() {
+          modal.style.display = "none";
+          modal.setAttribute("aria-hidden", "true");
+        }
+        modalClose.addEventListener("click", closeModal);
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && modal.style.display === "flex")
+            closeModal();
+        });
+
+        /* initial stage */
+        // show welcome initially (blackout is hidden)
+        // start button focus
+        startBtn.focus();
       });
-
-      /* Start on welcome */
-      showStage("welcome");
     </script>
   </body>
 </html>
